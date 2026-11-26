@@ -2122,7 +2122,8 @@ function openModalEditarObra(id){
     '<div class="form-row"><label>Nombre de la obra</label><input type="text" id="fNombre" value="' + escapeHtml(o.nombre) + '"></div>' +
     '<div class="form-row"><label>Ubicación</label><input type="text" id="fUbicacion" value="' + escapeHtml(o.ubicacion||'') + '"></div>' +
     '<button class="btn btn-accent btn-block" id="mSave" style="margin-bottom:9px;">Guardar cambios</button>' +
-    '<button class="btn btn-outline btn-block" id="mToggle">' + (o.activa!==false ? 'Marcar como inactiva' : 'Reactivar obra') + '</button>'
+    '<button class="btn btn-outline btn-block" id="mToggle" style="margin-bottom:9px;">' + (o.activa!==false ? 'Marcar como inactiva' : 'Reactivar obra') + '</button>' +
+    '<button class="btn btn-danger btn-block" id="mBorrar">' + ICO.trash + ' Borrar obra</button>'
   );
   document.getElementById('mClose').onclick = closeModal;
   document.getElementById('mSave').onclick = async function(){
@@ -2139,6 +2140,66 @@ function openModalEditarObra(id){
       closeModal(); toast('Obra actualizada');
     }catch(e){ console.error(e); toast('No se pudo guardar', 'bad'); }
   };
+  document.getElementById('mBorrar').onclick = function(){
+    openModalConfirmarBorrarObra(o);
+  };
+}
+
+function openModalConfirmarBorrarObra(o){
+  openModal(
+    '<div class="modal-head"><h2>Borrar obra</h2><button id="mClose">' + ICO.close + '</button></div>' +
+    '<p style="font-size:14px;line-height:1.5;margin:0 0 6px;">¿Seguro que querés borrar <strong>' + escapeHtml(o.nombre) + '</strong>?</p>' +
+    '<p style="font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 18px;">Se van a borrar también todas las asistencias, el libro de obra, las compras y los pedidos registrados en esta obra. Los contratistas no se borran, solo se les quita esta obra. <strong>Esta acción no se puede deshacer.</strong></p>' +
+    '<button class="btn btn-outline btn-block" id="mCancelar" style="margin-bottom:9px;">Cancelar</button>' +
+    '<button class="btn btn-danger btn-block" id="mConfirmarBorrar">Sí, borrar esta obra</button>'
+  );
+  document.getElementById('mClose').onclick = closeModal;
+  document.getElementById('mCancelar').onclick = closeModal;
+  document.getElementById('mConfirmarBorrar').onclick = async function(){
+    var btn = document.getElementById('mConfirmarBorrar');
+    btn.disabled = true;
+    btn.textContent = 'Borrando...';
+    try{
+      await borrarObraCompleta(o.id);
+      closeModal();
+      toast('Obra borrada');
+    }catch(e){
+      console.error(e);
+      toast('No se pudo borrar la obra', 'bad');
+      btn.disabled = false;
+      btn.textContent = 'Sí, borrar esta obra';
+    }
+  };
+}
+
+async function borrarObraCompleta(id){
+  var colecciones = ['asistencias','bitacora','bitacoraMensajes','compras','pedidos'];
+  for (var i = 0; i < colecciones.length; i++){
+    var col = colecciones[i];
+    var rows = [];
+    try{ rows = await Store.getCollection(col, { where: [['obraId','==',id]] }); }catch(e){ console.error('No se pudo leer', col, e); rows = []; }
+    for (var j = 0; j < rows.length; j++){
+      try{ await Store.deleteDoc(col, rows[j].id); }catch(e){ console.error('No se pudo borrar', col, rows[j].id, e); }
+    }
+  }
+  var contratistasAfectados = state.contratistas.filter(function(c){ return Array.isArray(c.obraIds) && c.obraIds.indexOf(id) !== -1; });
+  for (var k = 0; k < contratistasAfectados.length; k++){
+    var c = contratistasAfectados[k];
+    var nuevosObraIds = c.obraIds.filter(function(oid){ return oid !== id; });
+    try{ await Store.setDoc('contratistas', c.id, Object.assign({}, c, { obraIds: nuevosObraIds })); }catch(e){ console.error('No se pudo actualizar contratista', c.id, e); }
+  }
+  await Store.deleteDoc('obras', id);
+  if (state.currentObraId === id){
+    var restante = state.obras.find(function(x){ return x.id !== id; });
+    if (restante){ setObra(restante.id); }
+    else{
+      state.currentObraId = null;
+      try{ localStorage.removeItem('parteobra:obraId'); }catch(e){}
+      renderCurrentTab();
+    }
+  } else {
+    renderCurrentTab();
+  }
 }
 
 function openModalNuevoContratista(preselectObraId){
