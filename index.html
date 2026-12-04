@@ -93,7 +93,7 @@
   button{ font-family:inherit; }
   a{ color:var(--accent-2); }
 
-  #app{ max-width:560px; margin:0 auto; display:flex; flex-direction:column; background:var(--bg); }
+  #app{ max-width:560px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); }
 
   /* ---------- Header ---------- */
   header.topbar{
@@ -132,7 +132,7 @@
   }
 
   /* ---------- Main / tabs ---------- */
-  main{ padding:14px 14px calc(84px + env(safe-area-inset-bottom)); }
+  main{ flex:1; padding:14px 14px 90px; }
   .tabpanel{ display:none; animation:fade .15s ease; }
   .tabpanel.active{ display:block; }
   @keyframes fade{ from{ opacity:0; transform:translateY(3px);} to{ opacity:1; transform:none; } }
@@ -212,31 +212,6 @@
   .addphoto svg{ width:20px; height:20px; }
   .addphoto input{ position:absolute; inset:0; opacity:0; }
 
-  /* Bitácora chat */
-  .chatfeed{ display:flex; flex-direction:column; gap:9px; max-height:420px; overflow-y:auto; margin-bottom:10px; padding-right:2px; }
-  .chatempty{ font-size:12.5px; color:var(--ink-faint); text-align:center; padding:16px 6px; }
-  .chatmsg{ align-self:flex-start; max-width:86%; background:var(--surface-2); border-radius:13px 13px 13px 3px; padding:8px 11px; }
-  .chatmsg.mine{ align-self:flex-end; background:var(--accent-soft); border-radius:13px 13px 3px 13px; }
-  .chatmsg .cm-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:2px; }
-  .chatmsg .cm-autor{ font-size:11.5px; font-weight:700; color:var(--accent-2); }
-  .chatmsg .cm-hora{ font-size:10px; color:var(--ink-faint); white-space:nowrap; }
-  .chatmsg .cm-texto{ font-size:13.5px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
-  .chatmsg .cm-foto{ display:block; max-width:100%; border-radius:9px; margin-top:6px; }
-  .chatmsg .cm-del{ display:flex; align-items:center; gap:4px; margin-top:5px; font-size:11px; font-weight:600; color:var(--bad); background:none; border:none; padding:0; }
-  .chatmsg .cm-del svg{ width:12px; height:12px; }
-  .chatmsg .cm-del.confirm{ text-decoration:underline; }
-  .chat-preview{ display:flex; align-items:center; gap:8px; margin-bottom:8px; background:var(--surface-2); border-radius:10px; padding:6px 8px; }
-  .chat-preview img{ width:42px; height:42px; object-fit:cover; border-radius:7px; flex-shrink:0; }
-  .chat-preview button{ display:flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:var(--bad); background:none; border:none; }
-  .chat-preview button svg{ width:13px; height:13px; }
-  .chatcompose{ display:flex; align-items:flex-end; gap:7px; }
-  .chatcompose textarea{ flex:1; resize:none; min-height:38px; max-height:96px; border:1px solid var(--line); border-radius:11px; padding:9px 11px; font-size:13.5px; font-family:inherit; background:var(--surface); color:var(--ink); }
-  .cc-btn{ width:38px; height:38px; border-radius:10px; border:none; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .cc-btn svg{ width:18px; height:18px; }
-  .cc-attach{ color:var(--ink-dim); background:var(--surface-2); position:relative; overflow:hidden; cursor:pointer; }
-  .cc-attach input{ position:absolute; inset:0; opacity:0; }
-  .cc-send{ background:var(--accent); color:var(--accent-ink); cursor:pointer; }
-
   /* Buttons */
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:11px 16px; border-radius:11px; border:none; font-weight:600; font-size:14px; cursor:pointer; }
   .btn svg{ width:15px; height:15px; }
@@ -256,6 +231,11 @@
   /* Historial rows */
   .hist-day{ padding:13px 14px; border-bottom:1px solid var(--line); }
   .hist-day:last-child{ border-bottom:none; }
+  .hist-rango{ display:flex; gap:10px; margin-bottom:12px; }
+  .hist-rango label{ flex:1; display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--ink-dim); }
+  .hist-rango input{ width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font:inherit; font-size:14px; }
+  .hist-sum{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; margin-bottom:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); font-size:13px; color:var(--ink-dim); }
+  .hist-sum b{ color:var(--accent); font-size:14.5px; }
   .hist-day .hd-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
   .hist-day .hd-date{ font-weight:600; font-size:13.5px; text-transform:capitalize; }
   .hist-day .hd-total{ font-weight:700; font-size:14.5px; color:var(--accent); }
@@ -395,6 +375,38 @@
   .link-btn{ background:none; border:none; color:var(--accent-2); font-weight:600; font-size:13px; padding:4px 0; display:flex; align-items:center; gap:5px; }
   .link-btn svg{ width:14px; height:14px; }
 
+  /* Libro de obra: anotaciones tipo chat */
+  .anot-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+  .anot-empty{ font-size:12.5px; color:var(--ink-faint); text-align:center; padding:10px 6px; }
+  .anot{ max-width:88%; align-self:flex-start; background:var(--surface-2); border-radius:12px 12px 12px 4px; padding:7px 10px 5px; position:relative; transition:transform .15s ease, box-shadow .3s; touch-action:pan-y; }
+  .anot.mine{ align-self:flex-end; background:var(--accent-soft); border-radius:12px 12px 4px 12px; }
+  .anot.legacy{ background:var(--accent-2-soft); }
+  .anot.flash{ box-shadow:0 0 0 3px var(--accent-2); }
+  .anot .anot-autor{ font-size:11.5px; font-weight:700; color:var(--accent-2); margin-bottom:2px; }
+  .anot.mine .anot-autor{ color:var(--accent); }
+  .anot .anot-texto{ font-size:14px; line-height:1.4; white-space:pre-wrap; word-wrap:break-word; color:var(--ink); }
+  .anot .anot-meta{ display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:3px; font-size:10.5px; color:var(--ink-faint); }
+  .anot .anot-reply{ background:none; border:none; padding:2px 0; font-size:11.5px; font-weight:700; color:var(--accent-2); display:flex; align-items:center; gap:3px; cursor:pointer; }
+  .anot .anot-reply svg{ width:12px; height:12px; }
+  .anot-swipe-ico{ position:absolute; left:-30px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; background:var(--surface); color:var(--ink-dim); display:flex; align-items:center; justify-content:center; opacity:0; box-shadow:var(--shadow); }
+  .anot-swipe-ico svg{ width:12px; height:12px; }
+  .anot-quote{ display:block; width:100%; text-align:left; border:none; border-left:4px solid var(--accent-2); background:color-mix(in srgb, var(--surface) 65%, transparent); border-radius:7px; padding:5px 8px; margin:2px 0 5px; font-family:inherit; cursor:pointer; color:var(--ink-dim); }
+  .anot.mine .anot-quote{ border-left-color:var(--accent); }
+  .anot-quote b{ display:block; font-size:11.5px; color:var(--accent-2); }
+  .anot.mine .anot-quote b{ color:var(--accent); }
+  .anot-quote span{ display:block; font-size:12.5px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; white-space:normal; }
+  .anot-replybar{ display:flex; align-items:center; gap:8px; background:var(--surface-2); border-left:4px solid var(--accent-2); border-radius:9px; padding:7px 8px 7px 10px; margin-bottom:7px; }
+  .anot-replybar .rb-txt{ flex:1; min-width:0; }
+  .anot-replybar b{ display:block; font-size:11.5px; color:var(--accent-2); }
+  .anot-replybar span{ display:block; font-size:12.5px; color:var(--ink-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .anot-replybar button{ width:26px; height:26px; border-radius:8px; border:none; background:var(--surface); color:var(--ink-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .anot-replybar button svg{ width:12px; height:12px; }
+  .anot-inputrow{ display:flex; gap:7px; align-items:flex-end; }
+  .bitacora .anot-inputrow textarea{ flex:1; min-height:42px; max-height:140px; margin-bottom:0; resize:none; }
+  .anot-send{ width:42px; height:42px; border-radius:50%; border:none; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .anot-send svg{ width:18px; height:18px; }
+  .anot-composer{ margin-bottom:10px; }
+
   ::-webkit-scrollbar{ width:0; height:0; }
 </style>
 
@@ -419,7 +431,6 @@
 
   <main>
     <section class="tabpanel active" id="tab-hoy"></section>
-    <section class="tabpanel" id="tab-libro"></section>
     <section class="tabpanel" id="tab-historial"></section>
     <section class="tabpanel" id="tab-compras"></section>
     <section class="tabpanel" id="tab-pedidos"></section>
@@ -431,10 +442,6 @@
     <button class="navbtn active" data-tab="hoy">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M3 10h18"/><path d="M8 2v4M16 2v4"/><path d="M8.5 15l2 2 4-4"/></svg>
       <span>Hoy</span>
-    </button>
-    <button class="navbtn" data-tab="libro">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
-      <span>Libro</span>
     </button>
     <button class="navbtn" data-tab="historial">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -468,9 +475,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 (function(){
 'use strict';
@@ -508,12 +512,6 @@ function fmtGs(n){
   catch(e){ return n + ' Gs.'; }
 }
 function nowISO(){ return new Date().toISOString(); }
-function fmtFechaHora(iso){
-  try{
-    var d = new Date(iso);
-    return d.toLocaleDateString('es-PY', {day:'numeric', month:'short'}) + ', ' + d.toLocaleTimeString('es-PY', {hour:'2-digit', minute:'2-digit'});
-  }catch(e){ return iso; }
-}
 function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
 function escapeHtml(s){
   return String(s==null?'':s).replace(/[&<>"']/g, function(c){
@@ -680,15 +678,13 @@ var Store = {
   subscribeCollection: function(path, opts, cb){
     opts = opts || {};
     if (this.backend === 'db'){
-      // Only equality/where filters go to Firestore server-side (need no composite
-      // index). orderBy + limit are applied client-side so this never requires
-      // creating a composite index in the Firebase console.
       var q = this.dbRef.collection(path);
       (opts.where || []).forEach(function(w){ q = q.where(w[0], w[1], w[2]); });
+      if (opts.orderBy) q = q.orderBy(opts.orderBy[0], opts.orderBy[1] || 'asc');
+      if (opts.limit) q = q.limit(opts.limit);
       var self = this;
       return q.onSnapshot(function(snap){
-        var rows = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
-        cb(self._applyFilters(rows, { orderBy: opts.orderBy, limit: opts.limit }));
+        cb(snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); }));
       }, function(err){ console.error('db error', path, err); toast('Problema de sincronización', 'bad'); });
     } else {
       var self2 = this;
@@ -705,10 +701,9 @@ var Store = {
     if (this.backend === 'db'){
       var q = this.dbRef.collection(path);
       (opts.where || []).forEach(function(w){ q = q.where(w[0], w[1], w[2]); });
-      return q.get().then(function(snap){
-        var rows = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
-        return self._applyFilters(rows, { orderBy: opts.orderBy, limit: opts.limit });
-      });
+      if (opts.orderBy) q = q.orderBy(opts.orderBy[0], opts.orderBy[1] || 'asc');
+      if (opts.limit) q = q.limit(opts.limit);
+      return q.get().then(function(snap){ return snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); }); });
     } else {
       return this.local.collection(path).get().then(function(snap){
         var rows = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
@@ -761,15 +756,17 @@ var state = {
   pedidos: [],
   historial: [],
   historialBitacora: [],
-  historialRango: 30,
+  historialRango: 7,
+  histDesde: '',
+  histHasta: '',
   resumenSerie: [],
   resumenBitacora: [],
   savingCount: 0,
   offlineMode: false,
   subsTab: {},
-  bitacoraMensajes: [],
-  bitacoraChatFoto: null,
-  bitacoraChatDraftTexto: ''
+  bitacoraFotosDraft: null,
+  replyTo: null,
+  anotDraft: ''
 };
 var perContratistaDebounce = {};
 
@@ -795,131 +792,19 @@ function endSave(){
   }
 }
 
-var SEED_DATA = {
-  "obras": [
-    {"id": "10xdgywcllv605nktzbe", "data": {"activa": true, "creadoEn": "2026-09-01T15:41:41.935Z", "nombre": "La Sampedrana", "orden": 1788277301935, "ubicacion": "Barrio Hipódromo"}},
-    {"id": "43j2dch3hydpyta03irj", "data": {"activa": true, "creadoEn": "2026-09-01T15:43:09.908Z", "nombre": "Liceo Santa Caterina da Siena", "orden": 1788277389908, "ubicacion": "Lambare"}}
-  ],
-  "contratistas": [
-    {"id": "0ez7eox9kfnpo45o24ba", "data": {"activo": true, "creadoEn": "2026-09-01T15:43:24.846Z", "nombre": "Pedro Cano", "obraIds": ["43j2dch3hydpyta03irj"]}},
-    {"id": "2pl67e02bpfagpzmfeun", "data": {"activo": true, "creadoEn": "2026-09-01T15:42:14.212Z", "nombre": "Pedro Cano", "obraIds": ["10xdgywcllv605nktzbe"]}},
-    {"id": "n2vtfdjpjbqs34w3nvmp", "data": {"activo": true, "creadoEn": "2026-09-01T15:42:33.829Z", "nombre": "Gabriel Lopez", "obraIds": ["10xdgywcllv605nktzbe"]}}
-  ],
-  "asistencias": [
-    {"id": "10xdgywcllv605nktzbe__2026-09-01", "data": {"actualizadoEn": "2026-09-01T15:43:48.764Z", "conteos": {"2pl67e02bpfagpzmfeun": 10, "n2vtfdjpjbqs34w3nvmp": 5}, "fecha": "2026-09-01", "obraId": "10xdgywcllv605nktzbe"}}
-  ],
-  "bitacora": [
-    {"id": "10xdgywcllv605nktzbe__2026-09-01", "data": {"actualizadoEn": "2026-09-01T18:03:10.953Z", "climaEstado": "Nublado", "fecha": "2026-09-01", "fotos": [], "motivoNoTrabajo": "", "nota": "", "obraId": "10xdgywcllv605nktzbe", "trabajado": true}}
-  ],
-  "compras": [
-    {"id": "1pfwshrtik6e4ls0cd89", "data": {"creadoEn": "2026-09-01T17:10:43.646Z", "descripcion": "5 statofix", "fecha": "2026-09-01", "foto": null, "monto": 50000, "obraId": "10xdgywcllv605nktzbe", "proveedor": "Ferretería"}},
-    {"id": "p1tzwmq6keye90xgvilb", "data": {"creadoEn": "2026-09-01T17:11:25.243Z", "descripcion": "1 canilla", "fecha": "2026-09-01", "foto": null, "monto": 150000, "obraId": "10xdgywcllv605nktzbe", "proveedor": ""}}
-  ],
-  "pedidos": [
-    {"id": "inzmbkh0s1dpyre7tie9", "data": {"creadoEn": "2026-09-01T17:59:07.698Z", "fecha": "2026-09-01", "materiales": [{"cantidad": "1 CARGA", "material": "LAVADA"}, {"cantidad": "1 CARGA", "material": "TRITURADA"}], "obraId": "10xdgywcllv605nktzbe", "proveedor": "FERROPAR"}}
-  ],
-  "usuarios": [
-    {"id": "bkylkiyn4jm4ycyul9r7", "data": {"activo": true, "creadoEn": "2026-09-01T19:59:08.052Z", "nombre": "EDUARDO ROJAS", "password": "rulito", "usuario": "arqerojas@canogroupsa.com"}},
-    {"id": "u1", "data": {"creadoEn": "2026-09-01T19:26:58.125Z", "nombre": "Cano Group", "password": "512casa026", "usuario": "contacto@canogroupsa.com"}},
-    {"id": "u2", "data": {"creadoEn": "2026-09-01T19:26:58.481Z", "id": "u2", "nombre": "ELIAS CANO", "password": "usuario2", "usuario": "arqecano@canogroupsa.com"}}
-  ]
-};
-
-function seedDebugToast(msg, isBad){
-  // Longer-lived than the normal toast() (12s instead of 2.6s) and doesn't
-  // touch the shared toastTimer, so it can be read/screenshotted. Temporary
-  // diagnostic aid for the Firestore seeding step.
-  try{
-    var el = document.getElementById('toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.style.maxWidth = '92vw';
-    el.style.whiteSpace = 'normal';
-    el.style.textAlign = 'center';
-    el.className = 'toast show' + (isBad ? ' bad' : '');
-    setTimeout(function(){ el.className = 'toast'; }, 12000);
-  }catch(e){}
-}
-
-async function seedInitialDataIfEmpty(){
-  // Checks each collection independently (not just 'obras') so that if an
-  // earlier partial seed left some collections empty, they get backfilled
-  // on the next load instead of being skipped forever. A collection that
-  // already has data (real or previously seeded) is left untouched.
-  var already = null;
-  try{ already = localStorage.getItem('parteobra:seedDone2'); }catch(e){}
-  if (already === '1') return;
-  var allNonEmpty = true;
-  var hadError = false;
-  var notes = [];
-  for (var collection in SEED_DATA){
-    var docs = SEED_DATA[collection];
-    var existing = [];
-    try{ existing = await Store.getCollection(collection, {}); }
-    catch(e){
-      console.error('seed check failed', collection, e);
-      hadError = true;
-      notes.push(collection + ': error al leer (' + ((e && (e.code || e.message)) || e) + ')');
-    }
-    if (existing && existing.length > 0) continue;
-    allNonEmpty = false;
-    var ok = 0;
-    for (var i = 0; i < docs.length; i++){
-      try{ await Store.setDoc(collection, docs[i].id, docs[i].data); ok++; }
-      catch(e){
-        console.error('seed failed', collection, docs[i].id, e);
-        allNonEmpty = false;
-        hadError = true;
-        notes.push(collection + ': error al guardar (' + ((e && (e.code || e.message)) || e) + ')');
-      }
-    }
-    notes.push(collection + ': ' + ok + '/' + docs.length + ' guardados');
-  }
-  if (notes.length){
-    console.log('Seed report:', notes.join(' | '));
-    setTimeout(function(){ seedDebugToast(notes.join(' · '), hadError); }, 1200);
-  }
-  if (allNonEmpty){
-    try{ localStorage.setItem('parteobra:seedDone2', '1'); }catch(e){}
-  }
-}
-
-var FIREBASE_CONFIG = {
-  apiKey: "AIzaSyATpsnXfEgGkU_JhlzJP93-jJ5B1K3wFxU",
-  authDomain: "cano-group-parte-obra.firebaseapp.com",
-  projectId: "cano-group-parte-obra",
-  storageBucket: "cano-group-parte-obra.firebasestorage.app",
-  messagingSenderId: "850858345815",
-  appId: "1:850858345815:web:e6233c1aa5b2b21757aa12"
-};
-
 async function boot(){
   setStatus('busy', 'Conectando');
-  var db = null;
-  var fbErr = null;
+  var db = null, downloads = null;
   try{
-    if (!window.firebase){ fbErr = 'SDK de Firebase no cargó (revisá conexión a internet)'; }
-    else if (!FIREBASE_CONFIG.apiKey){ fbErr = 'Falta configuración de Firebase'; }
-    else{
-      firebase.initializeApp(FIREBASE_CONFIG);
-      await firebase.auth().signInAnonymously();
-      db = firebase.firestore();
+    if (window.claude && window.claude.use){
+      db = await window.claude.use('db');
+      downloads = await window.claude.use('downloads');
     }
-  }catch(e){
-    console.error(e);
-    fbErr = (e && (e.code || e.message)) ? ((e.code || '') + ' ' + (e.message || '')).trim() : String(e);
-  }
+  }catch(e){ console.error(e); }
+  state.downloads = downloads;
   Store.init(db);
   state.offlineMode = (Store.backend === 'local');
-  if (state.offlineMode && fbErr){
-    setStatus('off', 'Error Firebase: ' + fbErr);
-  } else {
-    setStatus(state.offlineMode ? 'off' : 'ok', state.offlineMode ? 'Modo local' : 'Sincronizado');
-  }
-
-  if (Store.backend === 'db'){
-    try{ await seedInitialDataIfEmpty(); }catch(e){ console.error('seed error', e); }
-  }
+  setStatus(state.offlineMode ? 'off' : 'ok', state.offlineMode ? 'Modo local' : 'Sincronizado');
 
   Store.subscribeCollection('obras', { orderBy: ['orden','asc'] }, function(rows){
     state.obras = rows;
@@ -1035,9 +920,9 @@ function setObra(id){
   state.pendingConteos = {};
   state.asistenciaDoc = null;
   state.bitacoraDoc = null;
-  state.bitacoraMensajes = [];
-  state.bitacoraChatFoto = null;
-  state.bitacoraChatDraftTexto = '';
+  state.bitacoraFotosDraft = null;
+  state.replyTo = null;
+  state.anotDraft = '';
   state.historial = [];
   state.historialBitacora = [];
   state.compras = [];
@@ -1085,29 +970,18 @@ function resubscribeForTab(){
     });
     state.subsTab.bita = Store.subscribeDoc('bitacora', docIdFor(obraId, state.currentDate), function(doc){
       state.bitacoraDoc = doc;
+      state.bitacoraFotosDraft = null;
       preserveFocus(document.getElementById('tab-hoy'), renderTabHoy);
-    });
-  } else if (state.currentTab === 'libro'){
-    state.subsTab.bita = Store.subscribeDoc('bitacora', docIdFor(obraId, state.currentDate), function(doc){
-      state.bitacoraDoc = doc;
-      preserveFocus(document.getElementById('tab-libro'), renderTabLibro);
-    });
-    state.subsTab.bitaMsgs = Store.subscribeCollection('bitacoraMensajes', {
-      where: [['obraId','==',obraId], ['fecha','==',state.currentDate]],
-      orderBy: ['creadoEn','asc']
-    }, function(rows){
-      state.bitacoraMensajes = rows;
-      preserveFocus(document.getElementById('tab-libro'), renderTabLibro);
     });
   } else if (state.currentTab === 'historial'){
     state.subsTab.hist = Store.subscribeCollection('asistencias', {
-      where: [['obraId','==',obraId]], orderBy: ['fecha','desc'], limit: state.historialRango
+      where: [['obraId','==',obraId]], orderBy: ['fecha','desc'], limit: histLimite()
     }, function(rows){
       state.historial = rows;
       renderTabHistorial();
     });
     state.subsTab.histBita = Store.subscribeCollection('bitacora', {
-      where: [['obraId','==',obraId]], orderBy: ['fecha','desc'], limit: state.historialRango
+      where: [['obraId','==',obraId]], orderBy: ['fecha','desc'], limit: histLimite()
     }, function(rows){
       state.historialBitacora = rows;
       renderTabHistorial();
@@ -1163,7 +1037,6 @@ function switchTab(tab){
 function renderCurrentTab(){
   renderObraSelect();
   if (state.currentTab === 'hoy') renderTabHoy();
-  else if (state.currentTab === 'libro') renderTabLibro();
   else if (state.currentTab === 'historial') renderTabHistorial();
   else if (state.currentTab === 'compras') renderTabCompras();
   else if (state.currentTab === 'pedidos') renderTabPedidos();
@@ -1177,7 +1050,6 @@ function renderCurrentTab(){
 var ICO = {
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h1.5l1-1.5h7l1 1.5H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="13" r="3.4"/></svg>',
-  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
   chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
@@ -1226,8 +1098,6 @@ function totalHoy(){
   return lista.reduce(function(sum, c){ return sum + conteoValorPara(c.id); }, 0);
 }
 
-var bitacoraMsgPendingDelete = null;
-
 function renderTabHoy(){
   var root = document.getElementById('tab-hoy');
   if (!state.currentObraId){
@@ -1237,8 +1107,11 @@ function renderTabHoy(){
   }
   var lista = contratistasDeObra(state.currentObraId);
   var esHoy = state.currentDate === todayISO();
+  var fotos = (state.bitacoraFotosDraft !== null) ? state.bitacoraFotosDraft : ((state.bitacoraDoc && state.bitacoraDoc.fotos) || []);
+  var nota = (state.bitacoraDoc && state.bitacoraDoc.nota) || '';
   var trabajado = (state.bitacoraDoc && typeof state.bitacoraDoc.trabajado === 'boolean') ? state.bitacoraDoc.trabajado : true;
   var motivo = (state.bitacoraDoc && state.bitacoraDoc.motivoNoTrabajo) || '';
+  var clima = (state.bitacoraDoc && state.bitacoraDoc.climaEstado) || '';
 
   var html = '';
   html += '<div class="daynav">';
@@ -1268,9 +1141,43 @@ function renderTabHoy(){
     html += '</div>';
   }
 
+  html += '<div class="section-title">Bitácora del día</div>';
   if (!trabajado){
-    html += '<div class="banner bad">' + ICO.warn + '<div>No se trabajó ' + (esHoy ? 'hoy' : 'ese día') + (motivo ? ' — ' + escapeHtml(motivo) : '') + '. Mirá el Libro de obra para más detalle.</div></div>';
+    html += '<div class="banner bad">' + ICO.warn + '<div>No se trabajó ' + (esHoy ? 'hoy' : 'ese día') + (motivo ? ' — ' + escapeHtml(motivo) : '') + '.</div></div>';
   }
+  html += '<div class="card bitacora" style="padding:14px;">';
+
+  html += '<div class="bfield"><div class="brow-label">¿Se trabajó ' + (esHoy ? 'hoy' : 'ese día') + '?</div>';
+  html += '<div class="segtoggle" id="segTrabajo">';
+  html += '<button data-val="si" class="' + (trabajado ? 'active' : '') + '">Sí, se trabajó</button>';
+  html += '<button data-val="no" class="' + (!trabajado ? 'active bad' : '') + '">No se trabajó</button>';
+  html += '</div></div>';
+
+  if (!trabajado){
+    html += '<div class="bfield"><div class="brow-label">Motivo</div><div class="chiprow" id="chipsMotivo">';
+    MOTIVO_OPCIONES.forEach(function(m){
+      html += '<button class="chip' + (motivo === m ? ' active' : '') + '" data-val="' + escapeHtml(m) + '">' + escapeHtml(m) + '</button>';
+    });
+    html += '</div></div>';
+  }
+
+  html += '<div class="bfield"><div class="brow-label">Estado del clima</div><div class="chiprow" id="chipsClima">';
+  CLIMA_OPCIONES.forEach(function(c){
+    html += '<button class="chip' + (clima === c ? ' active' : '') + '" data-val="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="divider-row" style="margin-bottom:6px;"><div class="brow-label" style="margin-bottom:0;">Libro de obra · Observaciones</div><button class="btn btn-outline btn-sm" id="btnLibroObraPdf">' + ICO.doc + ' Generar PDF</button></div>';
+  html += anotacionesHTML();
+  html += '<div class="photogrid" id="photogrid">';
+  fotos.forEach(function(src, idx){
+    html += '<div class="photothumb"><img src="' + src + '"><button class="rm" data-idx="' + idx + '">' + ICO.close + '</button></div>';
+  });
+  if (fotos.length < 3){
+    html += '<label class="addphoto">' + ICO.camera + '<input type="file" accept="image/*" capture="environment" id="bitacoraFotoInput"></label>';
+  }
+  html += '</div>';
+  html += '</div>';
 
   root.innerHTML = html;
 
@@ -1303,82 +1210,8 @@ function renderTabHoy(){
       }
     });
   }
-}
 
-function renderTabLibro(){
-  var root = document.getElementById('tab-libro');
-  if (!state.currentObraId){
-    root.innerHTML = obrasVacioHTML();
-    bindObrasVacio(root);
-    return;
-  }
-  var esHoy = state.currentDate === todayISO();
-  var trabajado = (state.bitacoraDoc && typeof state.bitacoraDoc.trabajado === 'boolean') ? state.bitacoraDoc.trabajado : true;
-  var motivo = (state.bitacoraDoc && state.bitacoraDoc.motivoNoTrabajo) || '';
-  var clima = (state.bitacoraDoc && state.bitacoraDoc.climaEstado) || '';
-  var miNombre = (state.sesionActual && (state.sesionActual.nombre || state.sesionActual.usuario)) || '';
-
-  var html = '';
-  html += '<div class="daynav">';
-  html += '<button class="arrow" id="libroDayPrev">' + ICO.chevL + '</button>';
-  html += '<div class="datebox"><span>' + escapeHtml(fmtDateMed(state.currentDate)) + '</span>' + (esHoy ? '<span class="today-badge">Hoy</span>' : '') + '<input type="date" id="libroDayPicker" value="' + state.currentDate + '"></div>';
-  html += '<button class="arrow" id="libroDayNext"' + (esHoy ? ' disabled style="opacity:.35"' : '') + '>' + ICO.chevR + '</button>';
-  html += '</div>';
-
-  html += '<div class="section-title">Libro de obra · ' + escapeHtml(obraNombre(state.currentObraId)) + '</div>';
-  html += '<div class="card bitacora" style="padding:14px;">';
-
-  html += '<div class="bfield"><div class="brow-label">¿Se trabajó ' + (esHoy ? 'hoy' : 'ese día') + '?</div>';
-  html += '<div class="segtoggle" id="segTrabajo">';
-  html += '<button data-val="si" class="' + (trabajado ? 'active' : '') + '">Sí, se trabajó</button>';
-  html += '<button data-val="no" class="' + (!trabajado ? 'active bad' : '') + '">No se trabajó</button>';
-  html += '</div></div>';
-
-  if (!trabajado){
-    html += '<div class="bfield"><div class="brow-label">Motivo</div><div class="chiprow" id="chipsMotivo">';
-    MOTIVO_OPCIONES.forEach(function(m){
-      html += '<button class="chip' + (motivo === m ? ' active' : '') + '" data-val="' + escapeHtml(m) + '">' + escapeHtml(m) + '</button>';
-    });
-    html += '</div></div>';
-  }
-
-  html += '<div class="bfield"><div class="brow-label">Estado del clima</div><div class="chiprow" id="chipsClima">';
-  CLIMA_OPCIONES.forEach(function(c){
-    html += '<button class="chip' + (clima === c ? ' active' : '') + '" data-val="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
-  });
-  html += '</div></div>';
-
-  html += '<div class="divider-row" style="margin-bottom:6px;"><div class="brow-label" style="margin-bottom:0;">Observaciones</div><button class="btn btn-outline btn-sm" id="btnLibroObraPdf">' + ICO.doc + ' Generar PDF</button></div>';
-  html += '<div class="chatfeed" id="chatfeed">';
-  if (!state.bitacoraMensajes.length){
-    html += '<div class="chatempty">Todavía no hay mensajes ' + (esHoy ? 'hoy' : 'ese día') + '. Escribí el primero.</div>';
-  } else {
-    state.bitacoraMensajes.forEach(function(m){
-      var esMio = !!miNombre && m.autor === miNombre;
-      html += '<div class="chatmsg' + (esMio ? ' mine' : '') + '">';
-      html += '<div class="cm-head"><span class="cm-autor">' + escapeHtml(m.autor || 'Usuario') + '</span><span class="cm-hora">' + (m.creadoEn ? fmtFechaHora(m.creadoEn) : '') + '</span></div>';
-      if (m.texto) html += '<div class="cm-texto">' + escapeHtml(m.texto) + '</div>';
-      if (m.foto) html += '<img class="cm-foto" src="' + m.foto + '">';
-      if (esMio) html += '<button class="cm-del" data-id="' + m.id + '">' + ICO.trash + ' Eliminar</button>';
-      html += '</div>';
-    });
-  }
-  html += '</div>';
-  if (state.bitacoraChatFoto){
-    html += '<div class="chat-preview"><img src="' + state.bitacoraChatFoto + '"><button id="chatPreviewQuitar" type="button">' + ICO.close + ' Quitar foto</button></div>';
-  }
-  html += '<div class="chatcompose">';
-  html += '<label class="cc-btn cc-attach">' + ICO.camera + '<input type="file" accept="image/*" id="chatFotoInput"></label>';
-  html += '<textarea id="chatTexto" placeholder="Escribí una novedad..." rows="1">' + escapeHtml(state.bitacoraChatDraftTexto || '') + '</textarea>';
-  html += '<button class="cc-btn cc-send" id="chatEnviar" type="button">' + ICO.send + '</button>';
-  html += '</div>';
-  html += '</div>';
-
-  root.innerHTML = html;
-
-  document.getElementById('libroDayPrev').onclick = function(){ changeDay(addDaysISO(state.currentDate, -1)); };
-  document.getElementById('libroDayNext').onclick = function(){ if (state.currentDate === todayISO()) return; changeDay(addDaysISO(state.currentDate, 1)); };
-  document.getElementById('libroDayPicker').onchange = function(e){ if (!e.target.value) return; changeDay(e.target.value); };
+  bindAnotaciones();
 
   document.getElementById('btnLibroObraPdf').onclick = exportLibroObraPdf;
 
@@ -1408,44 +1241,198 @@ function renderTabLibro(){
     guardarBitacora({ climaEstado: clima === val ? '' : val });
   });
 
-  var chatTexto = document.getElementById('chatTexto');
-  if (chatTexto) chatTexto.addEventListener('input', function(e){ state.bitacoraChatDraftTexto = e.target.value; });
-
-  var chatFotoInput = document.getElementById('chatFotoInput');
-  if (chatFotoInput){
-    chatFotoInput.addEventListener('change', function(e){
+  var fotoInput = document.getElementById('bitacoraFotoInput');
+  if (fotoInput){
+    fotoInput.addEventListener('change', function(e){
       var file = e.target.files && e.target.files[0];
       if (!file) return;
       compressImage(file).then(function(dataUrl){
-        state.bitacoraChatFoto = dataUrl;
-        preserveFocus(document.getElementById('tab-libro'), renderTabLibro);
+        var actuales = (state.bitacoraFotosDraft !== null) ? state.bitacoraFotosDraft : ((state.bitacoraDoc && state.bitacoraDoc.fotos) || []);
+        var nuevas = actuales.concat([dataUrl]);
+        state.bitacoraFotosDraft = nuevas;
+        guardarBitacora({ fotos: nuevas });
       }).catch(function(err){ console.error(err); toast('No se pudo procesar la foto', 'bad'); });
     });
   }
+  document.getElementById('photogrid').addEventListener('click', function(e){
+    var rm = e.target.closest('.rm');
+    if (!rm) return;
+    var idx = parseInt(rm.dataset.idx, 10);
+    var actuales = (state.bitacoraFotosDraft !== null) ? state.bitacoraFotosDraft : ((state.bitacoraDoc && state.bitacoraDoc.fotos) || []);
+    var nuevas = actuales.slice(0, idx).concat(actuales.slice(idx+1));
+    state.bitacoraFotosDraft = nuevas;
+    guardarBitacora({ fotos: nuevas });
+  });
+}
 
-  var chatPreviewQuitar = document.getElementById('chatPreviewQuitar');
-  if (chatPreviewQuitar) chatPreviewQuitar.onclick = function(){
-    state.bitacoraChatFoto = null;
-    preserveFocus(document.getElementById('tab-libro'), renderTabLibro);
-  };
+/* ============================================================
+   LIBRO DE OBRA: ANOTACIONES CON RESPUESTA (estilo WhatsApp)
+   ============================================================ */
+var ICO_REPLY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+var ICO_SEND = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>';
 
-  var chatEnviarBtn = document.getElementById('chatEnviar');
-  if (chatEnviarBtn) chatEnviarBtn.onclick = enviarMensajeBitacora;
+/* La nota anterior (campo "nota" de versiones previas) se muestra como
+   primera anotación del día, con id fijo 'nota', para no perderla y
+   poder responderla. */
+function anotacionesDelDia(b){
+  b = b || {};
+  var arr = [];
+  if (b.nota && String(b.nota).trim()){
+    arr.push({ id:'nota', texto:String(b.nota), autor:'Nota del día', creadoEn:'', legacy:true });
+  }
+  (b.anotaciones || []).forEach(function(a){ arr.push(a); });
+  return arr;
+}
+function autorActual(){
+  var u = state.sesionActual;
+  return u ? (u.nombre || u.usuario || 'Usuario') : 'Usuario';
+}
+function horaCorta(iso){
+  if (!iso) return '';
+  try{ return new Date(iso).toLocaleTimeString('es-PY', {hour:'2-digit', minute:'2-digit'}); }catch(e){ return ''; }
+}
+function recortar(t, n){ t = String(t||'').replace(/\s+/g,' ').trim(); return t.length > n ? t.slice(0, n-1) + '…' : t; }
 
-  var chatfeed = document.getElementById('chatfeed');
-  if (chatfeed) chatfeed.addEventListener('click', function(e){
-    var btn = e.target.closest('.cm-del');
-    if (!btn) return;
-    var id = btn.dataset.id;
-    if (bitacoraMsgPendingDelete === id){
-      bitacoraMsgPendingDelete = null;
-      Store.deleteDoc('bitacoraMensajes', id).catch(function(err){ console.error(err); toast('No se pudo eliminar', 'bad'); });
-    } else {
-      bitacoraMsgPendingDelete = id;
-      btn.classList.add('confirm');
-      toast('Tocá de nuevo para eliminar');
-      setTimeout(function(){ if (bitacoraMsgPendingDelete === id){ bitacoraMsgPendingDelete = null; btn.classList.remove('confirm'); } }, 3000);
+function observacionesTexto(b){
+  return anotacionesDelDia(b).map(function(a){
+    var linea = '';
+    if (a.respondeA) linea += '[Resp. a ' + (a.respondeA.autor || '') + ': "' + recortar(a.respondeA.texto, 60) + '"] ';
+    linea += (a.legacy ? '' : (a.autor || '') + (a.creadoEn ? ' (' + horaCorta(a.creadoEn) + ')' : '') + ': ') + a.texto;
+    return linea;
+  }).join('\n');
+}
+
+function anotacionesHTML(){
+  var lista = anotacionesDelDia(state.bitacoraDoc);
+  var yoId = state.sesionActual && state.sesionActual.id;
+  var html = '<div class="anot-list" id="anotList">';
+  if (!lista.length){
+    html += '<div class="anot-empty">Todavía no hay anotaciones este día. Escribí la primera abajo.</div>';
+  }
+  lista.forEach(function(a){
+    var mine = !a.legacy && yoId && a.autorId === yoId;
+    html += '<div class="anot' + (mine ? ' mine' : '') + (a.legacy ? ' legacy' : '') + '" id="anot-' + escapeHtml(a.id) + '" data-id="' + escapeHtml(a.id) + '">';
+    html += '<div class="anot-swipe-ico">' + ICO_REPLY + '</div>';
+    html += '<div class="anot-autor">' + escapeHtml(mine ? 'Vos' : (a.autor || 'Usuario')) + '</div>';
+    if (a.respondeA){
+      html += '<button class="anot-quote" data-goto="' + escapeHtml(a.respondeA.id) + '"><b>' + escapeHtml(a.respondeA.autor || '') + '</b><span>' + escapeHtml(recortar(a.respondeA.texto, 160)) + '</span></button>';
     }
+    html += '<div class="anot-texto">' + escapeHtml(a.texto) + '</div>';
+    html += '<div class="anot-meta"><span>' + escapeHtml(horaCorta(a.creadoEn)) + '</span><button class="anot-reply" data-id="' + escapeHtml(a.id) + '">' + ICO_REPLY + ' Responder</button></div>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  html += '<div class="anot-composer">';
+  if (state.replyTo){
+    html += '<div class="anot-replybar"><div class="rb-txt"><b>Respondiendo a ' + escapeHtml(state.replyTo.autor || '') + '</b><span>' + escapeHtml(recortar(state.replyTo.texto, 120)) + '</span></div><button id="anotCancelReply" aria-label="Cancelar respuesta">' + ICO.close + '</button></div>';
+  }
+  html += '<div class="anot-inputrow"><textarea id="anotInput" rows="1" placeholder="' + (state.replyTo ? 'Escribí tu respuesta...' : 'Avance de obra, incidentes, otras notas...') + '">' + escapeHtml(state.anotDraft) + '</textarea>';
+  html += '<button class="anot-send" id="anotSend" aria-label="Enviar">' + ICO_SEND + '</button></div>';
+  html += '</div>';
+  return html;
+}
+
+function setReplyTo(id){
+  var a = anotacionesDelDia(state.bitacoraDoc).find(function(x){ return x.id === id; });
+  if (!a) return;
+  state.replyTo = { id: a.id, autor: a.legacy ? 'Nota del día' : (a.autor || 'Usuario'), texto: a.texto };
+  renderTabHoy();
+  var inp = document.getElementById('anotInput');
+  if (inp){ inp.focus(); }
+}
+
+function irAAnotacion(id){
+  var el = document.getElementById('anot-' + id);
+  if (!el){ toast('La anotación original ya no está'); return; }
+  el.scrollIntoView({ behavior:'smooth', block:'center' });
+  el.classList.add('flash');
+  setTimeout(function(){ el.classList.remove('flash'); }, 1300);
+}
+
+function enviarAnotacion(){
+  var texto = (state.anotDraft || '').trim();
+  if (!texto){ toast('Escribí algo primero', 'bad'); return; }
+  if (!state.currentObraId) return;
+  var anot = {
+    id: newLocalId(),
+    texto: texto,
+    autor: autorActual(),
+    autorId: (state.sesionActual && state.sesionActual.id) || '',
+    creadoEn: nowISO()
+  };
+  if (state.replyTo){
+    anot.respondeA = { id: state.replyTo.id, autor: state.replyTo.autor, texto: recortar(state.replyTo.texto, 300) };
+  }
+  var lista = ((state.bitacoraDoc && state.bitacoraDoc.anotaciones) || []).concat([anot]);
+  state.bitacoraDoc = Object.assign({}, state.bitacoraDoc || {}, { anotaciones: lista });
+  state.anotDraft = '';
+  state.replyTo = null;
+  guardarBitacora({ anotaciones: lista });
+  renderTabHoy();
+  var last = document.getElementById('anot-' + anot.id);
+  if (last) last.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function autoGrow(el){ el.style.height = 'auto'; el.style.height = Math.min(140, el.scrollHeight + 2) + 'px'; }
+
+function bindAnotaciones(){
+  var inp = document.getElementById('anotInput');
+  if (inp){
+    autoGrow(inp);
+    inp.addEventListener('input', function(){ state.anotDraft = inp.value; autoGrow(inp); });
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); enviarAnotacion(); }
+      if (e.key === 'Escape' && state.replyTo){ state.replyTo = null; renderTabHoy(); }
+    });
+  }
+  var send = document.getElementById('anotSend');
+  if (send) send.onclick = enviarAnotacion;
+  var cancel = document.getElementById('anotCancelReply');
+  if (cancel) cancel.onclick = function(){ state.replyTo = null; renderTabHoy(); };
+
+  var list = document.getElementById('anotList');
+  if (!list) return;
+  list.addEventListener('click', function(e){
+    var r = e.target.closest('.anot-reply');
+    if (r){ setReplyTo(r.dataset.id); return; }
+    var q = e.target.closest('.anot-quote');
+    if (q){ irAAnotacion(q.dataset.goto); }
+  });
+  list.addEventListener('dblclick', function(e){
+    var b = e.target.closest('.anot');
+    if (b && !e.target.closest('button')) setReplyTo(b.dataset.id);
+  });
+
+  /* Deslizar a la derecha para responder, como en WhatsApp */
+  list.querySelectorAll('.anot').forEach(function(b){
+    var x0 = null, y0 = null, dx = 0, activo = false;
+    var ico = b.querySelector('.anot-swipe-ico');
+    b.addEventListener('touchstart', function(e){ var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; activo = false; b.style.transition = 'none'; }, { passive:true });
+    b.addEventListener('touchmove', function(e){
+      if (x0 === null) return;
+      var t = e.touches[0];
+      var ddx = t.clientX - x0, ddy = t.clientY - y0;
+      if (!activo){
+        if (Math.abs(ddy) > 12 && Math.abs(ddy) > Math.abs(ddx)){ x0 = null; return; }
+        if (ddx > 10) activo = true;
+      }
+      if (activo){
+        dx = Math.max(0, Math.min(80, ddx));
+        b.style.transform = 'translateX(' + dx + 'px)';
+        if (ico) ico.style.opacity = Math.min(1, dx / 60);
+      }
+    }, { passive:true });
+    function fin(){
+      b.style.transition = '';
+      b.style.transform = '';
+      if (ico) ico.style.opacity = 0;
+      var disparar = activo && dx >= 60;
+      x0 = null; activo = false; dx = 0;
+      if (disparar){ try{ if (navigator.vibrate) navigator.vibrate(15); }catch(e){} setReplyTo(b.dataset.id); }
+    }
+    b.addEventListener('touchend', fin);
+    b.addEventListener('touchcancel', fin);
   });
 }
 
@@ -1454,11 +1441,11 @@ function changeDay(iso){
   state.pendingConteos = {};
   state.asistenciaDoc = null;
   state.bitacoraDoc = null;
-  state.bitacoraMensajes = [];
-  state.bitacoraChatFoto = null;
-  state.bitacoraChatDraftTexto = '';
+  state.bitacoraFotosDraft = null;
+  state.replyTo = null;
+  state.anotDraft = '';
   resubscribeForTab();
-  renderCurrentTab();
+  renderTabHoy();
 }
 
 function setConteoLocal(cid, val, skipDomSync){
@@ -1496,45 +1483,26 @@ async function guardarAsistencia(conteos){
 
 async function guardarBitacora(partial){
   if (!state.currentObraId) return;
-  var usuarioActual = (state.sesionActual && (state.sesionActual.nombre || state.sesionActual.usuario)) || '';
   var base = {
     obraId: state.currentObraId,
     fecha: state.currentDate,
     trabajado: (state.bitacoraDoc && typeof state.bitacoraDoc.trabajado === 'boolean') ? state.bitacoraDoc.trabajado : true,
     motivoNoTrabajo: (state.bitacoraDoc && state.bitacoraDoc.motivoNoTrabajo) || '',
     climaEstado: (state.bitacoraDoc && state.bitacoraDoc.climaEstado) || '',
-    creadoPor: (state.bitacoraDoc && state.bitacoraDoc.creadoPor) || usuarioActual,
-    creadoEn: (state.bitacoraDoc && state.bitacoraDoc.creadoEn) || nowISO()
+    nota: (state.bitacoraDoc && state.bitacoraDoc.nota) || '',
+    fotos: (state.bitacoraDoc && state.bitacoraDoc.fotos) || [],
+    anotaciones: (state.bitacoraDoc && state.bitacoraDoc.anotaciones) || []
   };
-  var data = Object.assign(base, partial, { actualizadoEn: nowISO(), actualizadoPor: usuarioActual });
+  var data = Object.assign(base, partial, { actualizadoEn: nowISO() });
+  if (JSON.stringify(data).length > 240000){
+    toast('Las fotos pesan demasiado juntas. Sacá una y probá de nuevo.', 'bad');
+    if (partial.fotos){ state.bitacoraFotosDraft = base.fotos; renderTabHoy(); }
+    return;
+  }
   beginSave();
   try{
     await Store.setDoc('bitacora', docIdFor(state.currentObraId, state.currentDate), data);
   }catch(e){ console.error(e); toast('No se pudo guardar la bitácora', 'bad'); }
-  endSave();
-}
-
-async function enviarMensajeBitacora(){
-  if (!state.currentObraId) return;
-  var texto = (state.bitacoraChatDraftTexto || '').trim();
-  var foto = state.bitacoraChatFoto;
-  if (!texto && !foto){ toast('Escribí algo o agregá una foto', 'bad'); return; }
-  var autor = (state.sesionActual && (state.sesionActual.nombre || state.sesionActual.usuario)) || 'Usuario';
-  var data = {
-    obraId: state.currentObraId,
-    fecha: state.currentDate,
-    autor: autor,
-    texto: texto,
-    foto: foto || null,
-    creadoEn: nowISO()
-  };
-  state.bitacoraChatDraftTexto = '';
-  state.bitacoraChatFoto = null;
-  renderTabLibro();
-  beginSave();
-  try{
-    await Store.addDoc('bitacoraMensajes', data);
-  }catch(e){ console.error(e); toast('No se pudo enviar el mensaje', 'bad'); }
   endSave();
 }
 
@@ -1590,7 +1558,8 @@ function renderTabHistorial(){
   var root = document.getElementById('tab-historial');
   if (!state.currentObraId){ root.innerHTML = obrasVacioHTML(); bindObrasVacio(root); return; }
 
-  var rangos = [[14,'14 días'],[30,'30 días'],[90,'90 días']];
+  var rangos = [[7,'Últimos 7 días'],[30,'Últimos 30 días'],['custom','Personalizado']];
+  var per = histPeriodo();
   var html = '';
   html += '<div class="divider-row"><h2 style="font-size:15px;">Historial · ' + escapeHtml(obraNombre(state.currentObraId)) + '</h2></div>';
   html += '<div class="chiprow">';
@@ -1598,10 +1567,18 @@ function renderTabHistorial(){
     html += '<button class="chip rango' + (state.historialRango === r[0] ? ' active' : '') + '" data-r="' + r[0] + '">' + r[1] + '</button>';
   });
   html += '</div>';
+  if (state.historialRango === 'custom'){
+    html += '<div class="hist-rango">' +
+      '<label>Desde<input type="date" id="histDesde" value="' + per.desde + '" max="' + todayISO() + '"></label>' +
+      '<label>Hasta<input type="date" id="histHasta" value="' + per.hasta + '" max="' + todayISO() + '"></label>' +
+      '</div>';
+  }
 
   html += '<div class="divider-row"><button class="btn btn-outline btn-sm" id="expXlsx">Exportar Excel</button><button class="btn btn-outline btn-sm" id="expPdf">Exportar PDF</button></div>';
 
-  var dias = mergedDias(state.historial, state.historialBitacora, state.historialRango).reverse();
+  var dias = mergedDias(histFiltrar(state.historial), histFiltrar(state.historialBitacora)).reverse();
+  var totalPeriodo = dias.reduce(function(s, d){ return s + (diaNoTrabajado(d) ? 0 : diaTotalObreros(d)); }, 0);
+  html += '<div class="hist-sum"><span>' + escapeHtml(fmtDateShort(per.desde)) + ' al ' + escapeHtml(fmtDateShort(per.hasta)) + '</span><b>Total: ' + totalPeriodo + ' obreros</b></div>';
   if (!dias.length){
     html += '<div class="empty"><p>Todavía no hay registros guardados en este período.</p></div>';
   } else {
@@ -1635,21 +1612,59 @@ function renderTabHistorial(){
   root.innerHTML = html;
 
   root.querySelectorAll('.rango').forEach(function(btn){
-    btn.onclick = function(){ state.historialRango = parseInt(btn.dataset.r,10); resubscribeForTab(); };
+    btn.onclick = function(){
+      var r = btn.dataset.r === 'custom' ? 'custom' : parseInt(btn.dataset.r,10);
+      if (r === 'custom' && !state.histDesde){ state.histHasta = todayISO(); state.histDesde = addDaysISO(state.histHasta, -29); }
+      state.historialRango = r; resubscribeForTab();
+    };
+  });
+  ['histDesde','histHasta'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.onchange = function(){
+      if (!el.value) return;
+      state[id] = el.value;
+      if (state.histDesde > state.histHasta){ var t = state.histDesde; state.histDesde = state.histHasta; state.histHasta = t; }
+      renderTabHistorial();
+    };
   });
   document.getElementById('expXlsx').onclick = exportHistorialXlsx;
   document.getElementById('expPdf').onclick = exportHistorialPdf;
 }
 function contratistaNombre(id){ var c = state.contratistas.find(function(x){ return x.id === id; }); return c ? c.nombre : 'Contratista'; }
 
+function histPeriodo(){
+  var hoy = todayISO();
+  if (state.historialRango === 'custom'){
+    return { desde: state.histDesde || addDaysISO(hoy, -29), hasta: state.histHasta || hoy };
+  }
+  return { desde: addDaysISO(hoy, -((state.historialRango || 7) - 1)), hasta: hoy };
+}
+function histLimite(){ return state.historialRango === 'custom' ? 2000 : 60; }
+function histFiltrar(rows){
+  var per = histPeriodo();
+  return (rows || []).filter(function(r){ return r.fecha >= per.desde && r.fecha <= per.hasta; });
+}
+function histPeriodoTexto(){
+  var per = histPeriodo();
+  return 'Período: ' + isoToDate(per.desde).toLocaleDateString('es-PY') + ' al ' + isoToDate(per.hasta).toLocaleDateString('es-PY');
+}
+function historialTotales(rows){
+  var total = 0, porContr = {}, orden = [];
+  rows.forEach(function(r){
+    total += r[3];
+    if (!(r[2] in porContr)){ porContr[r[2]] = 0; orden.push(r[2]); }
+    porContr[r[2]] += r[3];
+  });
+  return { total: total, porContr: orden.map(function(n){ return [n, porContr[n]]; }) };
+}
 function historialRowsForExport(){
   var out = [];
-  state.historial.slice().reverse().forEach(function(d){
+  histFiltrar(state.historial).sort(function(a,b){ return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; }).forEach(function(d){
     var conteos = d.conteos || {};
     var ids = Object.keys(conteos);
     if (!ids.length){ return; }
     ids.forEach(function(cid){
-      out.push([fmtDateShort(d.fecha), obraNombre(state.currentObraId), contratistaNombre(cid), conteos[cid]]);
+      out.push([fmtDateShort(d.fecha), obraNombre(state.currentObraId), contratistaNombre(cid), Number(conteos[cid]) || 0]);
     });
   });
   return out;
@@ -1658,7 +1673,14 @@ function historialRowsForExport(){
 async function exportHistorialXlsx(){
   if (typeof XLSX === 'undefined'){ toast('Librería de Excel no disponible', 'bad'); return; }
   var rows = historialRowsForExport();
-  var data = [['Fecha','Obra','Contratista','Obreros']].concat(rows);
+  var tot = historialTotales(rows);
+  var data = [[histPeriodoTexto()], [], ['Fecha','Obra','Contratista','Obreros']].concat(rows);
+  data.push(['TOTAL', '', '', tot.total]);
+  if (tot.porContr.length){
+    data.push([]);
+    data.push(['Total por contratista']);
+    tot.porContr.forEach(function(p){ data.push(['', '', p[0], p[1]]); });
+  }
   var ws = XLSX.utils.aoa_to_sheet(data);
   ws['!cols'] = [{wch:10},{wch:22},{wch:22},{wch:10}];
   var wb = XLSX.utils.book_new();
@@ -1673,27 +1695,30 @@ async function exportHistorialPdf(){
   doc.text('Asistencia de obreros — ' + obraNombre(state.currentObraId), 14, 16);
   doc.setFontSize(9);
   doc.text('Generado ' + new Date().toLocaleString('es-PY'), 14, 22);
+  doc.text(histPeriodoTexto(), 14, 27);
   var rows = historialRowsForExport();
-  doc.autoTable({ head: [['Fecha','Obra','Contratista','Obreros']], body: rows, startY: 27, styles:{fontSize:9} });
+  var tot = historialTotales(rows);
+  var bold = { fontStyle:'bold', fillColor:[230,230,230], textColor:20 };
+  doc.autoTable({ head: [['Fecha','Obra','Contratista','Obreros']], body: rows,
+    foot: [[{content:'TOTAL', colSpan:3, styles:bold}, {content:String(tot.total), styles:bold}]],
+    showFoot: 'lastPage', startY: 32, styles:{fontSize:9} });
+  if (tot.porContr.length){
+    doc.autoTable({ head: [['Total por contratista','Obreros']], body: tot.porContr.map(function(p){ return [p[0], String(p[1])]; }),
+      foot: [[{content:'TOTAL', styles:bold}, {content:String(tot.total), styles:bold}]],
+      startY: doc.lastAutoTable.finalY + 8, styles:{fontSize:9}, tableWidth: 110 });
+  }
   var blob = doc.output('blob');
   await offerDownload('asistencia_' + slug(obraNombre(state.currentObraId)) + '.pdf', blob);
 }
 function slug(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'') || 'obra'; }
 
 async function offerDownload(filename, data){
+  if (!state.downloads){ toast('La descarga no está disponible en esta vista', 'bad'); return; }
   try{
-    var mime = /\.pdf$/i.test(filename) ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-    var blob = (typeof Blob !== 'undefined' && data instanceof Blob) ? data : new Blob([data], { type: mime });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    await state.downloads.save({ filename: filename, data: data });
     toast('Archivo listo');
   }catch(e){
+    if (e && e.code === 'declined') return;
     console.error(e);
     toast('No se pudo generar el archivo', 'bad');
   }
@@ -1706,35 +1731,19 @@ async function exportLibroObraPdf(){
   try{
     var asis = await Store.getCollection('asistencias', { where: [['obraId','==',state.currentObraId]] });
     var bita = await Store.getCollection('bitacora', { where: [['obraId','==',state.currentObraId]] });
-    var mensajes = await Store.getCollection('bitacoraMensajes', { where: [['obraId','==',state.currentObraId]], orderBy: ['creadoEn','asc'] });
-    var mensajesPorFecha = {};
-    mensajes.forEach(function(m){
-      if (!mensajesPorFecha[m.fecha]) mensajesPorFecha[m.fecha] = [];
-      mensajesPorFecha[m.fecha].push(m);
-    });
     var dias = mergedDias(asis, bita, null);
-    if (!dias.length && !mensajes.length){ toast('Todavía no hay registros de bitácora para esta obra', 'bad'); return; }
-    Object.keys(mensajesPorFecha).forEach(function(fecha){
-      if (!dias.find(function(d){ return d.fecha === fecha; })) dias.push({ fecha: fecha, asis: null, bita: null });
-    });
-    dias.sort(function(a,b){ return a.fecha < b.fecha ? -1 : (a.fecha > b.fecha ? 1 : 0); });
+    if (!dias.length){ toast('Todavía no hay registros de bitácora para esta obra', 'bad'); return; }
 
     var rows = dias.map(function(d){
       var b = d.bita || {};
       var trabajo = (typeof b.trabajado === 'boolean') ? (b.trabajado ? 'Sí' : 'No') : 'Sí';
       if (trabajo === 'No' && b.motivoNoTrabajo) trabajo += ' (' + b.motivoNoTrabajo + ')';
-      var msgsDia = mensajesPorFecha[d.fecha] || [];
-      var obs = msgsDia.map(function(m){
-        var hora = m.creadoEn ? fmtFechaHora(m.creadoEn).split(', ')[1] : '';
-        var linea = (m.autor || 'Usuario') + (hora ? ' (' + hora + ')' : '') + ': ' + (m.texto || '') + (m.foto ? ' [foto]' : '');
-        return linea;
-      }).join('\n');
       return [
         fmtDateShort(d.fecha),
         diaTotalObreros(d) || '',
         trabajo,
         b.climaEstado || '',
-        obs
+        observacionesTexto(b)
       ];
     });
 
@@ -1825,7 +1834,10 @@ function comprasRowsForExport(){
 }
 async function exportComprasXlsx(){
   if (typeof XLSX === 'undefined'){ toast('Librería de Excel no disponible', 'bad'); return; }
-  var data = [['Fecha','Descripción','Proveedor','Monto (Gs.)']].concat(comprasRowsForExport());
+  var cRows = comprasRowsForExport();
+  var cTot = cRows.reduce(function(s, r){ return s + r[3]; }, 0);
+  var data = [['Fecha','Descripción','Proveedor','Monto (Gs.)']].concat(cRows);
+  data.push(['TOTAL', '', '', cTot]);
   var ws = XLSX.utils.aoa_to_sheet(data);
   ws['!cols'] = [{wch:10},{wch:28},{wch:18},{wch:14}];
   var wb = XLSX.utils.book_new();
@@ -1840,8 +1852,13 @@ async function exportComprasPdf(){
   doc.text('Compras — ' + obraNombre(state.currentObraId), 14, 16);
   doc.setFontSize(9);
   doc.text('Generado ' + new Date().toLocaleString('es-PY'), 14, 22);
-  var rows = comprasRowsForExport().map(function(r){ return [r[0], r[1], r[2], new Intl.NumberFormat('es-PY').format(r[3]) + ' Gs.']; });
-  doc.autoTable({ head: [['Fecha','Descripción','Proveedor','Monto']], body: rows, startY: 27, styles:{fontSize:9} });
+  var cRows = comprasRowsForExport();
+  var cTot = cRows.reduce(function(s, r){ return s + r[3]; }, 0);
+  var rows = cRows.map(function(r){ return [r[0], r[1], r[2], new Intl.NumberFormat('es-PY').format(r[3]) + ' Gs.']; });
+  var cBold = { fontStyle:'bold', fillColor:[230,230,230], textColor:20 };
+  doc.autoTable({ head: [['Fecha','Descripción','Proveedor','Monto']], body: rows,
+    foot: [[{content:'TOTAL', colSpan:3, styles:cBold}, {content:new Intl.NumberFormat('es-PY').format(cTot) + ' Gs.', styles:cBold}]],
+    showFoot: 'lastPage', startY: 27, styles:{fontSize:9} });
   var blob = doc.output('blob');
   await offerDownload('compras_' + slug(obraNombre(state.currentObraId)) + '.pdf', blob);
 }
@@ -2122,8 +2139,7 @@ function openModalEditarObra(id){
     '<div class="form-row"><label>Nombre de la obra</label><input type="text" id="fNombre" value="' + escapeHtml(o.nombre) + '"></div>' +
     '<div class="form-row"><label>Ubicación</label><input type="text" id="fUbicacion" value="' + escapeHtml(o.ubicacion||'') + '"></div>' +
     '<button class="btn btn-accent btn-block" id="mSave" style="margin-bottom:9px;">Guardar cambios</button>' +
-    '<button class="btn btn-outline btn-block" id="mToggle" style="margin-bottom:9px;">' + (o.activa!==false ? 'Marcar como inactiva' : 'Reactivar obra') + '</button>' +
-    '<button class="btn btn-danger btn-block" id="mBorrar">' + ICO.trash + ' Borrar obra</button>'
+    '<button class="btn btn-outline btn-block" id="mToggle">' + (o.activa!==false ? 'Marcar como inactiva' : 'Reactivar obra') + '</button>'
   );
   document.getElementById('mClose').onclick = closeModal;
   document.getElementById('mSave').onclick = async function(){
@@ -2140,66 +2156,6 @@ function openModalEditarObra(id){
       closeModal(); toast('Obra actualizada');
     }catch(e){ console.error(e); toast('No se pudo guardar', 'bad'); }
   };
-  document.getElementById('mBorrar').onclick = function(){
-    openModalConfirmarBorrarObra(o);
-  };
-}
-
-function openModalConfirmarBorrarObra(o){
-  openModal(
-    '<div class="modal-head"><h2>Borrar obra</h2><button id="mClose">' + ICO.close + '</button></div>' +
-    '<p style="font-size:14px;line-height:1.5;margin:0 0 6px;">¿Seguro que querés borrar <strong>' + escapeHtml(o.nombre) + '</strong>?</p>' +
-    '<p style="font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 18px;">Se van a borrar también todas las asistencias, el libro de obra, las compras y los pedidos registrados en esta obra. Los contratistas no se borran, solo se les quita esta obra. <strong>Esta acción no se puede deshacer.</strong></p>' +
-    '<button class="btn btn-outline btn-block" id="mCancelar" style="margin-bottom:9px;">Cancelar</button>' +
-    '<button class="btn btn-danger btn-block" id="mConfirmarBorrar">Sí, borrar esta obra</button>'
-  );
-  document.getElementById('mClose').onclick = closeModal;
-  document.getElementById('mCancelar').onclick = closeModal;
-  document.getElementById('mConfirmarBorrar').onclick = async function(){
-    var btn = document.getElementById('mConfirmarBorrar');
-    btn.disabled = true;
-    btn.textContent = 'Borrando...';
-    try{
-      await borrarObraCompleta(o.id);
-      closeModal();
-      toast('Obra borrada');
-    }catch(e){
-      console.error(e);
-      toast('No se pudo borrar la obra', 'bad');
-      btn.disabled = false;
-      btn.textContent = 'Sí, borrar esta obra';
-    }
-  };
-}
-
-async function borrarObraCompleta(id){
-  var colecciones = ['asistencias','bitacora','bitacoraMensajes','compras','pedidos'];
-  for (var i = 0; i < colecciones.length; i++){
-    var col = colecciones[i];
-    var rows = [];
-    try{ rows = await Store.getCollection(col, { where: [['obraId','==',id]] }); }catch(e){ console.error('No se pudo leer', col, e); rows = []; }
-    for (var j = 0; j < rows.length; j++){
-      try{ await Store.deleteDoc(col, rows[j].id); }catch(e){ console.error('No se pudo borrar', col, rows[j].id, e); }
-    }
-  }
-  var contratistasAfectados = state.contratistas.filter(function(c){ return Array.isArray(c.obraIds) && c.obraIds.indexOf(id) !== -1; });
-  for (var k = 0; k < contratistasAfectados.length; k++){
-    var c = contratistasAfectados[k];
-    var nuevosObraIds = c.obraIds.filter(function(oid){ return oid !== id; });
-    try{ await Store.setDoc('contratistas', c.id, Object.assign({}, c, { obraIds: nuevosObraIds })); }catch(e){ console.error('No se pudo actualizar contratista', c.id, e); }
-  }
-  await Store.deleteDoc('obras', id);
-  if (state.currentObraId === id){
-    var restante = state.obras.find(function(x){ return x.id !== id; });
-    if (restante){ setObra(restante.id); }
-    else{
-      state.currentObraId = null;
-      try{ localStorage.removeItem('parteobra:obraId'); }catch(e){}
-      renderCurrentTab();
-    }
-  } else {
-    renderCurrentTab();
-  }
 }
 
 function openModalNuevoContratista(preselectObraId){
